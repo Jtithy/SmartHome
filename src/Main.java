@@ -1,6 +1,7 @@
 //Import devices
 
 import config.ConfigurationManager;
+import decorator.EnergyMonitoringDecorator;
 import devices.*;
 import factory.DeviceFactory;
 import thirdparty.ThirdPartyBulb;
@@ -63,5 +64,14 @@ public class Main {
 
         adaptedBulb.turnOff();
         System.out.println("Adapter Bulb Status: " + adaptedBulb.getStatus());
+
+        // Decorator Pattern
+        SmartDevice monitoredLight = new EnergyMonitoringDecorator(new Light());
+
+        monitoredLight.turnOn();
+
+        System.out.println("Monitored Light Status: " + monitoredLight.getStatus());
+
+        monitoredLight.turnOff();
     }
 }
