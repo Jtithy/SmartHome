@@ -58,7 +58,7 @@ public class Main {
         //Third-party device integration using Adapter pattern
         ThirdPartyBulb thirdPartyBulb = new ThirdPartyBulb();
         SmartDevice adaptedBulb = new SmartBulbAdapter(thirdPartyBulb);
-        adaptedBulb.turnOn();;
+        adaptedBulb.turnOn();
         System.out.println("Adapter Bulb Status: " + adaptedBulb.getStatus());
 
         adaptedBulb.turnOff();
