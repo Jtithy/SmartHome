@@ -2,6 +2,7 @@
 
 import config.ConfigurationManager;
 import decorator.EnergyMonitoringDecorator;
+import decorator.NotificationDecorator;
 import devices.*;
 import factory.DeviceFactory;
 import thirdparty.ThirdPartyBulb;
@@ -73,5 +74,19 @@ public class Main {
         System.out.println("Monitored Light Status: " + monitoredLight.getStatus());
 
         monitoredLight.turnOff();
+
+        // Multiple Decorators
+        SmartDevice decoratedLight
+                = new NotificationDecorator(
+                        new EnergyMonitoringDecorator(
+                                new Light()
+                        )
+                );
+
+        decoratedLight.turnOn();
+
+        System.out.println("Decorated Light Status: " + decoratedLight.getStatus());
+
+        decoratedLight.turnOff();
     }
 }
