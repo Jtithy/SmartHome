@@ -3,6 +3,7 @@
 import config.ConfigurationManager;
 import devices.*;
 import factory.DeviceFactory;
+import thirdparty.ThirdPartyBulb;
 
 public class Main {
 
@@ -52,5 +53,15 @@ public class Main {
         factoryLight.turnOn();
         factoryFan.turnOn();
         factoryAC.turnOn();
+        System.out.println();
+
+        //Third-party device integration using Adapter pattern
+        ThirdPartyBulb thirdPartyBulb = new ThirdPartyBulb();
+        SmartDevice adaptedBulb = new SmartBulbAdapter(thirdPartyBulb);
+        adaptedBulb.turnOn();;
+        System.out.println("Adapter Bulb Status: " + adaptedBulb.getStatus());
+
+        adaptedBulb.turnOff();
+        System.out.println("Adapter Bulb Status: " + adaptedBulb.getStatus());
     }
 }
